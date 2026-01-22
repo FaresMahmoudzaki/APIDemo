@@ -1,0 +1,315 @@
+{
+	"info": {
+		"_postman_id": "64d0b995-2e9b-4eb2-abc7-4ee15da63c23",
+		"name": "User Mock API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38999478",
+		"_collection_link": "https://adsad0.postman.co/workspace/API-Test-~d87a7823-aa59-4d65-8228-8f9d0dc0590e/collection/38999478-64d0b995-2e9b-4eb2-abc7-4ee15da63c23?action=share&source=collection_link&creator=38999478"
+	},
+	"item": [
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const path = pm.request.url.getPath(); \r",
+							"const parts = path.split('/')   \r",
+							"const id  = parts.pop()\r",
+							"console.log(id)\r",
+							"console.log(parts)\r",
+							"console.log(pm.request.url.getHost())\r",
+							"\r",
+							"\r",
+							"pm.test(\"verify id is 1 \" , function(){\r",
+							"\r",
+							"    pm.expect(id).to.eql(\"1\")\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/users/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"users",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 21 Jan 2026 17:17:09 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "gzip"
+						},
+						{
+							"key": "x-srv-trace",
+							"value": "v=1;t=858f2a2094cba5ac"
+						},
+						{
+							"key": "x-srv-span",
+							"value": "v=1;s=f2ed4804f7e5066e"
+						},
+						{
+							"key": "access-control-allow-origin",
+							"value": "*"
+						},
+						{
+							"key": "x-ratelimit-limit",
+							"value": "120"
+						},
+						{
+							"key": "x-ratelimit-remaining",
+							"value": "119"
+						},
+						{
+							"key": "x-ratelimit-reset",
+							"value": "1769015888"
+						},
+						{
+							"key": "etag",
+							"value": "W/\"10f-iQ/6cTHOHhQG6g/jbUGqClHk7Zg\""
+						},
+						{
+							"key": "vary",
+							"value": "Accept-Encoding"
+						},
+						{
+							"key": "x-envoy-upstream-service-time",
+							"value": "188"
+						},
+						{
+							"key": "cf-cache-status",
+							"value": "DYNAMIC"
+						},
+						{
+							"key": "Set-Cookie",
+							"value": "__cf_bm=pInhE1hSPVupt.WkZKS01UAAjM6l.5qtO3hT4r.TJf4-1769015829-1.0.1.1-DFx7vP_ODikxkGvBVlXD7rWs_nBQtib1BNFDBmyQ97om5Sdfa54i13hpT.2frCnq3CJ9Vo5uWU3IlcwGPUrZoquGTHm6sL_Nd_j_TWcn8Ec; path=/; expires=Wed, 21-Jan-26 17:47:09 GMT; domain=.pstmn.io; HttpOnly; Secure; SameSite=None"
+						},
+						{
+							"key": "Server",
+							"value": "cloudflare"
+						},
+						{
+							"key": "CF-RAY",
+							"value": "9c18769ecd395365-CAI"
+						}
+					],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": "{\n    \"id\": 1 , \n    \"name\": \"fares\" , \n    \"title\" : \"QA Engineer\"\n}\n"
+				}
+			]
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const responseBody = pm.response.json();\r",
+							"const StrRes = JSON.stringify(responseBody); \r",
+							"let len = StrRes.length; \r",
+							"console.log(len); \r",
+							"const body = StrRes.split('{},').pop(); \r",
+							"console.log(body)\r",
+							"pm.test(\"check the last object i added\" , function(){\r",
+							"     pm.expect(body).to.include('said') \r",
+							"\r",
+							"})\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/users",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "New Request",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Wed, 21 Jan 2026 20:51:55 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "CF-RAY",
+							"value": "9c19b13ada93536a-CAI"
+						},
+						{
+							"key": "x-srv-trace",
+							"value": "v=1;t=858f2a2094cba5ac"
+						},
+						{
+							"key": "x-srv-span",
+							"value": "v=1;s=f2ed4804f7e5066e"
+						},
+						{
+							"key": "access-control-allow-origin",
+							"value": "*"
+						},
+						{
+							"key": "x-ratelimit-limit",
+							"value": "120"
+						},
+						{
+							"key": "x-ratelimit-remaining",
+							"value": "119"
+						},
+						{
+							"key": "x-ratelimit-reset",
+							"value": "1769015888"
+						},
+						{
+							"key": "etag",
+							"value": "W/\"10f-iQ/6cTHOHhQG6g/jbUGqClHk7Zg\""
+						},
+						{
+							"key": "vary",
+							"value": "Accept-Encoding"
+						},
+						{
+							"key": "x-envoy-upstream-service-time",
+							"value": "172"
+						},
+						{
+							"key": "cf-cache-status",
+							"value": "DYNAMIC"
+						},
+						{
+							"key": "Set-Cookie",
+							"value": "__cf_bm=pInhE1hSPVupt.WkZKS01UAAjM6l.5qtO3hT4r.TJf4-1769015829-1.0.1.1-DFx7vP_ODikxkGvBVlXD7rWs_nBQtib1BNFDBmyQ97om5Sdfa54i13hpT.2frCnq3CJ9Vo5uWU3IlcwGPUrZoquGTHm6sL_Nd_j_TWcn8Ec; path=/; expires=Wed, 21-Jan-26 17:47:09 GMT; domain=.pstmn.io; HttpOnly; Secure; SameSite=None"
+						},
+						{
+							"key": "Set-Cookie",
+							"value": "__cf_bm=JdF6nHbN4NfxieQH5yCwagajHWmlJiyslxlVC42wCcI-1769028715-1.0.1.1-MT34fM6QD76Dz_n1bYve1FL6awuQZy0lEcbwyJ6M4H7MLOXcvSNBrayRtWDR4JMSGUv9xQQQKoHIWpMVx6G1SGu_ltdpwiOv4uvJDCPTYcU; path=/; expires=Wed, 21-Jan-26 21:21:55 GMT; domain=.pstmn.io; HttpOnly; Secure; SameSite=None"
+						},
+						{
+							"key": "Content-Encoding",
+							"value": "gzip"
+						},
+						{
+							"key": "Server",
+							"value": "cloudflare"
+						}
+					],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": "{\n   \"users\" :\n   [ {\n        \"id\": 1,\n    \"name\": \"fares\",\n    \"title\": \"QA Engineer\" \n    } , \n    {\n        \"id\" : 2 , \n        \"name\" : \"said\" , \n        \"Title\" : \"DevOps Engineer \" \n    } , \n          {\n        \"id\" : 3 ,\n        \"name\" : \"abdallah said zain \" , \n        \"Title\" : \"Front-End  Engineer \" \n    } , \n        {\n        \"id\" : 4 , \n        \"name\" : \"said\" , \n        \"Title\" : \"Back-End  Engineer \" \n    }\n ] \n}"
+				}
+			]
+		}
+	]
+}
